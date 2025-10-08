@@ -1,10 +1,10 @@
-package com.tka.Config;
+package com.tka.config;
 
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
-import com.tka.entity.Course;
-import com.tka.entity.Student;
+import com.tka.entity.Employee;
+import com.tka.entity.Address;
 
 public class hibernateConfig {
 
@@ -13,9 +13,9 @@ public class hibernateConfig {
     public static SessionFactory getSessionFactory() {
         if (sessionFactory == null) {
             try {
-                Configuration cfg = new Configuration().configure(); // classpath मधल्या hibernate.cfg.xml वाचतो
-                cfg.addAnnotatedClass(Course.class);
-                cfg.addAnnotatedClass(Student.class);
+                Configuration cfg = new Configuration().configure(); // reads hibernate.cfg.xml
+                cfg.addAnnotatedClass(Employee.class);
+                cfg.addAnnotatedClass(Address.class);
                 sessionFactory = cfg.buildSessionFactory();
             } catch (Throwable e) {
                 System.err.println("SessionFactory build failed: " + e);
